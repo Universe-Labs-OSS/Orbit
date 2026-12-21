@@ -1,8 +1,8 @@
+# Orbit
+
 <p align="center">
   <img src="docs/orbit-readme-banner.png" alt="Orbit 프로젝트 대표 이미지">
 </p>
-
-# Orbit
 
 [English](README.md)
 
@@ -17,7 +17,7 @@ Orbit는 분산 시스템에서 가변 길이 ObjectId를 생성하기 위한 �
 
 다음 구성 요소는 선택적으로 포함할 수 있습니다.
 
-- 환경: 운영(`P`), 검증(`S`), 개발(`D`)
+- 환경: 운영 (`P`), 검증 (`S`), 개발 (`D`)
 - 서버 정보
 - ObjectId를 최초로 생성한 서비스 코드
 
@@ -29,19 +29,19 @@ ObjectId 예시:
 20261221213045PA01ORDRa8Zk21PxQ7
 ```
 
-| 구성 요소 | 예시 | 필수 여부 |
-| --- | --- | --- |
-| 생성일시 | `20261221213045` | 필수 |
-| 환경 | `P` | 선택 |
-| 서버 정보 | `A01` | 선택 |
-| 최초 서비스 코드 | `ORDR` | 선택 |
-| Base62 랜덤 값 | `a8Zk21PxQ7` | 필수 |
+| 구성 요소        | 예시             | 필수 여부 |
+|------------------|------------------|-----------|
+| 생성일시         | `20261221213045` | 필수      |
+| 환경             | `P`              | 선택      |
+| 서버 정보        | `A01`            | 선택      |
+| 최초 서비스 코드 | `ORDR`           | 선택      |
+| Base62 랜덤 값   | `a8Zk21PxQ7`     | 필수      |
 
 ### 요구 사항
 
 - Java 21 이상
 - ObjectId 길이 24자 이상 64자 이하
-- 서버 정보와 최초 서비스 코드는 Base62 문자(`0-9`, `A-Z`, `a-z`)만 사용 가능
+- 서버 정보와 최초 서비스 코드는 Base62 문자 (`0-9`, `A-Z`, `a-z`)만 사용 가능
 
 ## 2. 설치법
 
@@ -82,6 +82,7 @@ dependencies {
 ### Maven
 
 ```xml
+
 <repositories>
     <repository>
         <id>jitpack.io</id>
@@ -90,9 +91,9 @@ dependencies {
 </repositories>
 
 <dependency>
-    <groupId>com.github.universe-labs-oss</groupId>
-    <artifactId>Orbit</artifactId>
-    <version>v0.1.1</version>
+<groupId>com.github.universe-labs-oss</groupId>
+<artifactId>Orbit</artifactId>
+<version>v0.1.1</version>
 </dependency>
 ```
 
@@ -108,13 +109,15 @@ import lab.universe.orbit.ObjectIdFactory;
 import lab.universe.orbit.ServerInfo;
 
 ObjectIdFactory factory = new ObjectIdFactory(
-        new ServerInfo("A01"),
-        32
+	new ServerInfo("A01"),
+	32
 );
 
 ObjectId objectId = factory.create();
 
-System.out.println(objectId);
+System.out.
+
+println(objectId);
 ```
 
 ### 환경과 최초 서비스 정보 포함
@@ -127,16 +130,18 @@ import lab.universe.orbit.OriginServiceCode;
 import lab.universe.orbit.ServerInfo;
 
 ObjectIdFactory factory = new ObjectIdFactory(
-        new ServerInfo("A01"),
-        32
+	new ServerInfo("A01"),
+	32
 );
 
 ObjectId objectId = factory.create(
-        Environment.PRODUCTION,
-        new OriginServiceCode("ORDR")
+	Environment.PRODUCTION,
+	new OriginServiceCode("ORDR")
 );
 
-System.out.println(objectId);
+System.out.
+
+println(objectId);
 ```
 
 사용 가능한 환경 값:
@@ -153,11 +158,11 @@ ObjectId마다 서로 다른 설정이 필요한 경우 Builder를 사용할 수
 
 ```java
 ObjectId objectId = ObjectId.builder()
-        .length(40)
-        .environment(Environment.DEVELOPMENT)
-        .serverInfo(new ServerInfo("DEV01"))
-        .originServiceCode(new OriginServiceCode("PAY"))
-        .build();
+	.length(40)
+	.environment(Environment.DEVELOPMENT)
+	.serverInfo(new ServerInfo("DEV01"))
+	.originServiceCode(new OriginServiceCode("PAY"))
+	.build();
 ```
 
 생성일시와 랜덤 값만 포함하는 최소 구성도 가능합니다.
@@ -173,9 +178,21 @@ String value = objectId.getValue();
 int length = objectId.length();
 String randomValue = objectId.getRandomValue();
 
-objectId.getEnvironment().ifPresent(System.out::println);
-objectId.getServerInfo().ifPresent(System.out::println);
-objectId.getOriginServiceCode().ifPresent(System.out::println);
+objectId.
+
+getEnvironment().
+
+ifPresent(System.out::println);
+objectId.
+
+getServerInfo().
+
+ifPresent(System.out::println);
+objectId.
+
+getOriginServiceCode().
+
+ifPresent(System.out::println);
 ```
 
 ### 빌드 및 테스트
@@ -184,4 +201,5 @@ objectId.getOriginServiceCode().ifPresent(System.out::println);
 ./gradlew clean check
 ```
 
-JaCoCo는 instruction, branch, line, complexity, method, class 커버리지 100%를 강제합니다. HTML 리포트는 `build/reports/jacoco/test/html/index.html`에 생성됩니다.
+JaCoCo는 instruction, branch, line, complexity, method, class 커버리지 100%를 강제합니다. HTML 리포트는
+`build/reports/jacoco/test/html/index.html`에 생성됩니다.
