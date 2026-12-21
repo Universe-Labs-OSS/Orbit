@@ -24,6 +24,21 @@ class ObjectIdTests {
 		assertThat(objectId.toString()).hasSize(24);
 		assertThat(objectId.toString()).startsWith("20261221213045");
 		assertThat(objectId.getRandomValue()).hasSize(10).matches("[0-9A-Za-z]+");
+		assertThat(objectId.getCreationDateTime()).isEqualTo(CREATION_DATE_TIME);
+		assertThat(objectId.getEnvironment()).isEmpty();
+		assertThat(objectId.getServerInfo()).isEmpty();
+		assertThat(objectId.getOriginServiceCode()).isEmpty();
+	}
+
+	@Test
+	void createsObjectIdsUsingConstructorsAndDefaultFactoryMethod() {
+		ObjectId defaultConstructorId = new ObjectId();
+		ObjectId lengthConstructorId = new ObjectId(24);
+		ObjectId defaultFactoryId = ObjectId.create();
+
+		assertThat(defaultConstructorId.length()).isEqualTo(ObjectId.DEFAULT_LENGTH);
+		assertThat(lengthConstructorId.length()).isEqualTo(ObjectId.MIN_LENGTH);
+		assertThat(defaultFactoryId.length()).isEqualTo(ObjectId.DEFAULT_LENGTH);
 	}
 
 	@Test
@@ -77,5 +92,33 @@ class ObjectIdTests {
 				.isInstanceOf(IllegalArgumentException.class);
 		assertThatThrownBy(() -> new OriginServiceCode("주문"))
 				.isInstanceOf(IllegalArgumentException.class);
+	}
+
+	@Test
+	void rejectsNullBuilderComponents() {
+		assertThatThrownBy(() -> ObjectId.builder().creationDateTime(null))
+				.isInstanceOf(NullPointerException.class)
+				.hasMessage("Creation date and time is required.");
+		assertThatThrownBy(() -> ObjectId.builder().environment(null))
+				.isInstanceOf(NullPointerException.class)
+				.hasMessage("Environment must not be null.");
+		assertThatThrownBy(() -> ObjectId.builder().serverInfo(null))
+				.isInstanceOf(NullPointerException.class)
+				.hasMessage("Server information must not be null.");
+		assertThatThrownBy(() -> ObjectId.builder().originServiceCode(null))
+				.isInstanceOf(NullPointerException.class)
+				.hasMessage("Origin service code must not be null.");
+	}
+
+	@Test
+	void comparesObjectIdsByGeneratedValue() {
+		ObjectId objectId = ObjectId.create();
+
+		assertThat(objectId).isEqualTo(objectId);
+		assertThat(objectId).isNotEqualTo(null);
+		assertThat(objectId).isNotEqualTo("not-an-object-id");
+		assertThat(objectId).isNotEqualTo(ObjectId.create());
+		assertThat(objectId.hashCode()).isEqualTo(objectId.getValue().hashCode());
+		assertThat(objectId.getValue()).isEqualTo(objectId.toString());
 	}
 }

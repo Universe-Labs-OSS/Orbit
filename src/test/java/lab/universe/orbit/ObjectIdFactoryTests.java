@@ -42,10 +42,30 @@ class ObjectIdFactoryTests {
 	}
 
 	@Test
+	void createsObjectIdsWithEachOptionalFactoryArgument() {
+		ObjectIdFactory factory = new ObjectIdFactory(new ServerInfo("A01"), 32);
+
+		ObjectId environmentObjectId = factory.create(Environment.STAGING);
+		ObjectId serviceObjectId = factory.create(new OriginServiceCode("PAY"));
+
+		assertThat(environmentObjectId.getEnvironment()).contains(Environment.STAGING);
+		assertThat(environmentObjectId.getOriginServiceCode()).isEmpty();
+		assertThat(serviceObjectId.getEnvironment()).isEmpty();
+		assertThat(serviceObjectId.getOriginServiceCode()).contains(new OriginServiceCode("PAY"));
+	}
+
+	@Test
 	void rejectsFactoryLengthThatCannotGuaranteeMinimumRandomValue() {
 		assertThatThrownBy(() -> new ObjectIdFactory(new ServerInfo("A01"), 24))
 				.isInstanceOf(IllegalArgumentException.class)
 				.hasMessageContaining("random value must be at least 10 characters");
+	}
+
+	@Test
+	void rejectsNullServerInformation() {
+		assertThatThrownBy(() -> new ObjectIdFactory(null, 32))
+				.isInstanceOf(NullPointerException.class)
+				.hasMessage("Server information is required.");
 	}
 
 	@Test
