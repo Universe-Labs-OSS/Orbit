@@ -115,9 +115,7 @@ ObjectIdFactory factory = new ObjectIdFactory(
 
 ObjectId objectId = factory.create();
 
-System.out.
-
-println(objectId);
+System.out.println(objectId);
 ```
 
 ### 환경과 최초 서비스 정보 포함
@@ -139,9 +137,7 @@ ObjectId objectId = factory.create(
 	new OriginServiceCode("ORDR")
 );
 
-System.out.
-
-println(objectId);
+System.out.println(objectId);
 ```
 
 사용 가능한 환경 값:
@@ -178,21 +174,9 @@ String value = objectId.getValue();
 int length = objectId.length();
 String randomValue = objectId.getRandomValue();
 
-objectId.
-
-getEnvironment().
-
-ifPresent(System.out::println);
-objectId.
-
-getServerInfo().
-
-ifPresent(System.out::println);
-objectId.
-
-getOriginServiceCode().
-
-ifPresent(System.out::println);
+objectId.getEnvironment().ifPresent(System.out::println);
+objectId.getServerInfo().ifPresent(System.out::println);
+objectId.getOriginServiceCode().ifPresent(System.out::println);
 ```
 
 ### 빌드 및 테스트

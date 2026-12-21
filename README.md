@@ -117,9 +117,7 @@ ObjectIdFactory factory = new ObjectIdFactory(
 
 ObjectId objectId = factory.create();
 
-System.out.
-
-println(objectId);
+System.out.println(objectId);
 ```
 
 ### Include environment and origin service information
@@ -141,9 +139,7 @@ ObjectId objectId = factory.create(
 	new OriginServiceCode("ORDR")
 );
 
-System.out.
-
-println(objectId);
+System.out.println(objectId);
 ```
 
 Available environments:
@@ -180,21 +176,9 @@ String value = objectId.getValue();
 int length = objectId.length();
 String randomValue = objectId.getRandomValue();
 
-objectId.
-
-getEnvironment().
-
-ifPresent(System.out::println);
-objectId.
-
-getServerInfo().
-
-ifPresent(System.out::println);
-objectId.
-
-getOriginServiceCode().
-
-ifPresent(System.out::println);
+objectId.getEnvironment().ifPresent(System.out::println);
+objectId.getServerInfo().ifPresent(System.out::println);
+objectId.getOriginServiceCode().ifPresent(System.out::println);
 ```
 
 ### Build and test
