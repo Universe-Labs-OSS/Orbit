@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/orbit-readme-banner.png" alt="Orbit 프로젝트 대표 이미지">
+</p>
+
 # Orbit
 
 [English](README.md)
